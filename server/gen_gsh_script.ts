@@ -16,8 +16,8 @@ getGroup(fullname) { return GroupFinder.findByName(grouperSession, fullname, fal
 `);
 
     for (const p of profiles) {
-        let [parentStem, id] = p.const.split(':');
-        parentStem = parentStem.replace(/^\{COMPTEX\}/, 'students:').replace('.', ':');
+        let [, parentStem, id] = p.const.match('(.*):(.*)');
+        parentStem = parentStem.replace(/^\{COMPTEX:FC\}/, 'students:').replace('.', ':');
         const filter = filters.and(p.fv().eduPersonEntitlement.map(s => filters.eq("eduPersonEntitlement", s)));
         res.write(`
 attrs = new Hashtable();
