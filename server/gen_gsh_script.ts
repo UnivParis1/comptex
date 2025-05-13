@@ -29,6 +29,7 @@ group = getGroup(attrs{"parentStem"} + ":" + attrs{"id"});
 if (group == null) group = addGroup(attrs{"parentStem"}, attrs{"id"}, attrs{"name"});
 group.setDescription(attrs{"name"});
 group.store();
+attributeAssign = a = null;
 attributeAssign = group.getAttributeDelegate().assignAttribute(LoaderLdapUtils.grouperLoaderLdapAttributeDefName()).getAttributeAssign();
 a = attributeAssign.getAttributeValueDelegate();
 a.assignValue(LoaderLdapUtils.grouperLoaderLdapTypeName(), "LDAP_SIMPLE");
