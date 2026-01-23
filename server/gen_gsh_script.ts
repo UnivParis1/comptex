@@ -1,5 +1,6 @@
 import profiles from './steps/conf_profiles.ts';
 import { filters } from './ldap.ts';
+import conf from './conf.ts';
 
 // exemples :
 // - profilename : {COMPTEX}learner.DS32:cdeed-2017-S02
@@ -39,7 +40,7 @@ a.assignValue(LoaderLdapUtils.grouperLoaderLdapSubjectAttributeName(), "eduPerso
 a.assignValue(LoaderLdapUtils.grouperLoaderLdapSubjectIdTypeName(), "subjectId");
 a.assignValue(LoaderLdapUtils.grouperLoaderLdapQuartzCronName(), "${cron}");
 a.assignValue(LoaderLdapUtils.grouperLoaderLdapFilterName(), attrs{"filter"});
-a.assignValue(LoaderLdapUtils.grouperLoaderLdapSearchDnName(), "ou=people");
+a.assignValue(LoaderLdapUtils.grouperLoaderLdapSearchDnName(), "${conf.ldap.base_people}");
 loaderRunOneJob(group);
 `);
     }
