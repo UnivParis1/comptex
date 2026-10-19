@@ -9,8 +9,9 @@
                         move_down: uiOptions.orderable && i+1 < val.length }">
         </genericAttr>
     </template>
-    <my-bootstrap-form-group :opts="opts" v-if="val.length === 0 || !opts.readOnly">
-        <div class="row" v-if="!opts.readOnly && uiOptions.addable !== false">
+    <!-- display "+" button on next line: -->
+    <my-bootstrap-form-group :opts="opts" v-if="!opts.readOnly && uiOptions.addable !== false">
+        <div class="row">
           <div class="col-sm-offset-10 col-sm-2">
             <button class="btn btn-info ArrayAttr-add" style="width: 100%" type="button" @click="val.push('')" aria-label="Ajouter une valeur">
                 <i class="glyphicon glyphicon-plus"></i>
