@@ -77,7 +77,7 @@ const typeaheadComponent = defineComponent({
       items: [],
       noResults: false,
       moreResults: false,
-      query: (this as any).formatting((this as any).value),
+      query: (this as any).formatting((this as any).modelValue),
       current: 0,
       loading: false,
       cancel: () => {},
