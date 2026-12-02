@@ -112,7 +112,7 @@ describe('minimal', async () => {
         //
         assert.deepEqual(vm.oneOf, [ { const: "1", title: "A" }, { const: "2", title: "B" } ])
         // if max changes, choices change:
-        vm.opts.max = 1
+        await wrapper.setProps({ opts: { ...vm.opts, max: 1 } })
         assert.deepEqual(vm.oneOf, [ { const: "1", title: "A" } ])
     })
     

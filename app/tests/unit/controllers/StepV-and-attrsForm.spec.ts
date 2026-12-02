@@ -87,7 +87,7 @@ describe('StepV-and-attrsForm', () => {
         assert.equal(wrapper.findAll('input-with-validity-stub').length, 0, "do not display input")
 
         // set choice
-        vm.v.choice = "enroll"
+        await wrapper.setProps({ v: { ...vm.v, choice: "enroll" } })
         await flushPromises()
         assert.deepEqual(_.omit(wrapper.find('input-with-validity-stub')?.attributes(), 'validity'), { name: 'attr1', modelvalue: '', required: "true", type: "text", disabled: "false", step: "false" });
     })
